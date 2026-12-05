@@ -6,6 +6,15 @@ Adds Tutorial GameData that can be displayed when entering a trigger or a UIBase
 
 - add an ID to the Tutorial GameData and it will only be shown once, saving visibility as PlayerPref
 
+## Requirements
+
+Version 1.1.0 needs OpenMMORPG v1.6.9 or later. Earlier versions of this add-on don't compile on v1.6.9.
+
+## Known issues
+
+- The `TutorialTrigger` prefab names a tutorial asset from the project it was made in; assign one of yours.
+- `UITutorial` uses TextMesh Pro's LiberationSans font: import TMP Essential Resources.
+
 ## Usage
 
 1. add UITutorial to UICanvasGameplay and reference in UISceneGameplay component

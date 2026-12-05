@@ -1,9 +1,18 @@
 # HueUI
 
-**HueUI** is a UI theming and rapid prototyping addon for [**NightBlade MMO**](https://github.com/Fallen-Entertainment/NightBlade_MMO). It allows you to completely restyle your game user interface using theme files, dramatically speeding up UI iteration and enabling easy modification of your theme in the future.
+**HueUI** is a UI theming and rapid prototyping addon for [**Open MMORPG**](https://github.com/open-mmorpg/OpenMMORPG). It allows you to completely restyle your game user interface using theme files, dramatically speeding up UI iteration and enabling easy modification of your theme in the future.
 
 <img src="https://github.com/open-mmorpg/open-mmorpg-addons/blob/master/HueUI/dist/screenshot.png" alt="HueUI" height="350">
 
+
+## Requirements
+
+Version 1.1.0 needs OpenMMORPG v1.6.9 or later.
+
+## Known issues
+
+- The prefabs in `Prefabs/NightBlade` were built on NightBlade's UI and data, and open in Open MMORPG with missing prefabs and references.
+- The text components use TextMesh Pro's LiberationSans font: import TMP Essential Resources.
 
 ## Features
 
@@ -28,7 +37,7 @@
   - Ready-to-use texture atlases
 
 - **Prefabs**  
-  Pre-configured combinations of HueUI + NightBlade components  
+  Pre-configured combinations of HueUI + Open MMORPG components  
   (currently focused on **Home scene** – more coming)
 
 
@@ -44,7 +53,7 @@
 
 ## Roadmap
 
-- [ ] More NightBlade built-in UI elements HueUI-compatible (CanvasGameplay)
+- [ ] More Open MMORPG built-in UI elements HueUI-compatible (CanvasGameplay)
 - [ ] Additional UI components
 - [ ] Component animations
 
@@ -61,6 +70,6 @@ Pull requests welcome! Especially:
 
 - New UI components
 - Example themes
-- Bug fixes for specific NightBlade scenes
+- Bug fixes for specific Open MMORPG scenes
 
 Created with ❤️ for the NightBlade community by Denarii Games.

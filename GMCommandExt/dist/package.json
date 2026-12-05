@@ -2,10 +2,10 @@
   "name": "GMCommandExt",
   "guid": "7144b0e7-6ebc-4f09-9c6a-b7f19db309fb",
   "packageUrl": "https://github.com/open-mmorpg/open-mmorpg-addons/raw/refs/heads/master/GMCommandExt/dist/GMCommandExt.unitypackage",
-  "version": "2.0.0",
-  "updateDate": "2026-01-07",
+  "version": "2.1.0",
+  "updateDate": "2026-12-05",
   "category": "Tools",
-  "description": "Replaces default DefaultGMCommands with a more flexible and extensible version, featuring granular access control, easy custom command development, and command logging.",
+  "description": "Replaces default DefaultGMCommands with a more flexible and extensible version, featuring granular access control, easy custom command development, and command logging.\n\nNeeds OpenMMORPG v1.6.9 or later.",
   "author": {
     "name": "Denarii Games",
     "url": "https://x.com/WildMMO"
