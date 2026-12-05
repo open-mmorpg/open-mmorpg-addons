@@ -6,6 +6,14 @@ Adds HarvestableEntity type that awards items on death (as opposed to per hit). 
 
 - adds optional configuration to always use items in the first weapon. No need to duplicate across weapons or skills.
 
+## Requirements
+
+Version 1.1.0 needs OpenMMORPG v1.6.9 or later. Earlier versions of this add-on don't compile on v1.6.9.
+
+## Known issues
+
+- The demo `BarrelHarvestable` names four weapon types, and the barrel prefab an animator controller, from the project it was made in. Assign weapon types from your own game data (the kit demo's Axe and StonePick have harvest damage) and a controller of your own.
+
 ## Usage
 
 1. edit BarrelHarvestable for drops inside barrel when destroyed

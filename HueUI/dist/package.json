@@ -1,11 +1,11 @@
 {
   "name": "Hue UI",
   "guid": "f76b6900-2ad0-4276-ae6a-6ac1faae7ec7",
-  "packageUrl": "https://github.com/open-mmorpg/open-mmorpg-addons/raw/refs/heads/master/HueUI/HueUI.unitypackage",
-  "version": "1.0.0",
-  "updateDate": "2026-02-08",
+  "packageUrl": "https://github.com/open-mmorpg/open-mmorpg-addons/raw/refs/heads/master/HueUI/dist/HueUI.unitypackage",
+  "version": "1.1.0",
+  "updateDate": "2026-12-05",
   "category": "UI",
-  "description": "Allows you to completely restyle your game user interface using theme files, dramatically speeding up UI iteration and enabling easy modification of your theme in the future.",
+  "description": "Allows you to completely restyle your game user interface using theme files, dramatically speeding up UI iteration and enabling easy modification of your theme in the future.\n\nNeeds OpenMMORPG v1.6.9 or later.",
   "author": {
     "name": "Denarii Games",
     "url": "https://x.com/WildMMO"

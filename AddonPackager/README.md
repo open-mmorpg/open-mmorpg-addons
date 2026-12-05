@@ -9,6 +9,10 @@ This makes it incredibly easy to share your addons with the Open MMORPG communit
 
 <img src="https://github.com/open-mmorpg/open-mmorpg-addons/blob/master/AddonPackager/dist/screenshot.png" alt="AddonPackager" height="350">
 
+## Requirements
+
+Version 1.1.0 needs OpenMMORPG v1.6.9 or later. Earlier versions of this add-on don't compile on v1.6.9.
+
 ## Features
 
 - **One-click export** of `.unitypackage` + `package.json`

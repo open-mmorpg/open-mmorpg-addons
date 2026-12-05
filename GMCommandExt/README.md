@@ -2,7 +2,7 @@
 
 <img src="https://github.com/open-mmorpg/open-mmorpg-addons/blob/master/GMCommandExt/dist/screenshot.png?raw=true" alt="GMCommand-access" height="350">
 
-An addon for NightBlade MMO replaces default DefaultGMCommands with a more flexible and extensible version, featuring granular access control, easy custom command development, and command logging.
+An addon for Open MMORPG that replaces default DefaultGMCommands with a more flexible and extensible version, featuring granular access control, easy custom command development, and command logging.
 
 - **Granular Access Control:** Supports six levels of GMcommand permissions based on the userLevel column in the userlogin table:
   - 0: Everyone
@@ -20,9 +20,13 @@ An addon for NightBlade MMO replaces default DefaultGMCommands with a more flexi
 
 ![GMCommandExt-config](https://github.com/open-mmorpg/open-mmorpg-addons/blob/master/GMCommandExt/gmcommandext-perms.png?raw=true)
 
+## Requirements
+
+Version 2.1.0 needs OpenMMORPG v1.6.9 or later. Earlier versions of this add-on don't compile on v1.6.9.
+
 ### Usage
 
-To integrate GMCommandExt into your NightBlade MMO:
+To integrate GMCommandExt into your Open MMORPG project:
 
 1. create your own GMCommandsExt scriptable object with `Create > Create GameData > GMCommandExt` (default may be overridden on addon updates)
 2. adjust command access levels directly on your `GMCommandsExt` as needed
@@ -42,9 +46,9 @@ GMCommandExt implements a DevExtMethods plugin pattern. **Version 2.0.0 introduc
 1.  In your addon project, create a new C# file with a **partial class** extension for `GMCommandExt`:
 ```csharp
 using UnityEngine;
-using NightBlade.DevExtension;
+using Insthync.DevExtension;
 
-namespace NightBlade
+namespace MultiplayerARPG
 {
 	public partial class GMCommandExt
 	{
@@ -54,7 +58,7 @@ namespace NightBlade
 
 2. Define the default access level:
 ```csharp
-[SerializeField] private PlayerLevel myCommandAccess = PlayerLevel.Admin;
+[SerializeField] private UserLevel myCommandAccess = UserLevel.Admin;
 ```
 
 3. Register the command using the DevExtMethod:

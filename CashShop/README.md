@@ -4,6 +4,15 @@ Default MMORPG Kit implementation of Unity In-App Purchasing (IAP) allows you to
 
 The Product Catalog is implemented through CashShopItems, CashShopPackages and Gachas (random rewards).
 
+## Requirements
+
+Version 1.1.0 needs OpenMMORPG v1.6.9 or later. Earlier versions of this add-on don't compile on v1.6.9.
+
+## Known issues
+
+- The UI prefabs use sprites from the old kit's UI skin, which Open MMORPG doesn't ship, so those images show blank until you assign your own.
+- The in-app purchase code (`ENABLE_PURCHASING` on iOS and Android) hasn't been tested on v1.6.9.
+
 ### Prerequisites
 
 Before you begin, ensure you meet the following requirements:
