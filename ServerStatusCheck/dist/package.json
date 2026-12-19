@@ -1,0 +1,14 @@
+{
+  "name": "Server Status Check",
+  "guid": "010e74de-1a01-4c37-bd94-f2e4fd1a5b1a",
+  "packageUrl": "https://github.com/open-mmorpg/open-mmorpg-addons/raw/refs/heads/master/ServerStatusCheck/dist/ServerStatusCheck.unitypackage",
+  "version": "1.0.0",
+  "updateDate": "2026-12-19",
+  "author": {
+    "name": "Callepo",
+    "url": "https://github.com/Callepo"
+  },
+  "category": "UI",
+  "description": "Shows Online, Offline or Pending in color next to each server in the login server list.\nRetries every 3 seconds while a server is offline.",
+  "screenshot": "screenshot.png"
+}
