@@ -1,0 +1,13 @@
+{
+  "name": "Version Control",
+  "guid": "62c532ac-b2a9-44f5-950b-68aa649b2b8f",
+  "packageUrl": "https://github.com/open-mmorpg/open-mmorpg-addons/raw/refs/heads/master/VersionControl/dist/VersionControl.unitypackage",
+  "version": "1.0.0",
+  "updateDate": "2026-12-19",
+  "author": {
+    "name": "Callepo",
+    "url": "https://github.com/Callepo"
+  },
+  "category": "MMO",
+  "description": "Keeps outdated clients out with an automatic version check, and adds admin only and test modes (config file, command line and GM commands).\n\nNeeds OpenMMORPG v1.5.1 or later."
+}
