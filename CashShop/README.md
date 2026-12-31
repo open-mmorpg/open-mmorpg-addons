@@ -4,7 +4,7 @@ Default MMORPG Kit implementation of Unity In-App Purchasing (IAP) allows you to
 
 The Product Catalog is implemented through CashShopItems, CashShopPackages and Gachas (random rewards).
 
-> **Security: update to 1.2.0.** Up to version 1.1.0, a server without a receipt validator of its own accepted **any** text as a receipt. A modified client could send a cash package's ID and be given its cash for free, as often as it liked. LAN hosts never checked receipts at all. If you run one of those versions, see [Updating from 1.1.0](#updating-from-110).
+> **Security: update to 1.2.0.** Up to version 1.1.0, a server without a receipt validator of its own accepted **any** text as a receipt. A modified client could send a cash package's ID and be given its cash for free, as often as it liked. LAN hosts never checked receipts at all. Cash shop purchases with a huge amount or an unknown currency were free too, or even added cash. If you run one of those versions, see [Updating from 1.1.0](#updating-from-110).
 
 ## Requirements
 
@@ -125,6 +125,8 @@ A database or database client of your own must implement `GrantCashPackage` or `
 - If you had no validator, cash packages stop working until you add one. That is intended: they were free to anyone with a modified client.
 - Receipts used before the update aren't in the new table, so each could be used once more. If you kept a record of them, your validator can refuse purchases made before the update.
 - To look for abuse, compare the cash your accounts received with the sales in your store reports.
+- A purchase which would give a character more gold than it can hold (2,147,483,647) is now refused. Before, its gold turned negative.
+- Also look for accounts and characters with very high or negative cash or gold.
 
 ## Known issues
 
