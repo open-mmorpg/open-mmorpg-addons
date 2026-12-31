@@ -1,0 +1,17 @@
+{
+  "name": "Top Down Controller",
+  "guid": "f2db5c0c-5e5a-4dbd-aae9-6550073de6e3",
+  "packageUrl": "https://github.com/open-mmorpg/open-mmorpg-addons/raw/refs/heads/master/TopDownController/dist/TopDownController.unitypackage",
+  "version": "1.0.0",
+  "updateDate": "2026-12-30",
+  "requires": {
+    "kit": "1.8.3"
+  },
+  "category": "Gameplay",
+  "description": "Click-to-move controls in the style of action RPGs: a fixed camera above the character, hold the left mouse button to keep walking, hold it on an enemy to keep attacking. For 3D and 2D games.\nIncludes a Setup window that switches your game to the controller in one click, and back again.\nPorted from Suriyun's TopDownController.\n\nNeeds OpenMMORPG v1.8.3 or later.",
+  "author": {
+    "name": "Ittipon Teerapruettikulchai",
+    "url": "https://github.com/insthync"
+  },
+  "screenshot": "screenshot.png"
+}
