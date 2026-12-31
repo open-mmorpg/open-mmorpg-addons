@@ -4,6 +4,9 @@
   "packageUrl": "https://github.com/open-mmorpg/open-mmorpg-addons/raw/refs/heads/master/VersionControl/dist/VersionControl.unitypackage",
   "version": "1.0.0",
   "updateDate": "2026-12-19",
+  "requires": {
+    "kit": "1.5.1"
+  },
   "author": {
     "name": "Callepo",
     "url": "https://github.com/Callepo"

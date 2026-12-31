@@ -4,6 +4,17 @@
   "packageUrl": "https://github.com/open-mmorpg/open-mmorpg-addons/raw/refs/heads/master/UMACharacterModel/dist/UMACharacterModel.unitypackage",
   "version": "1.1.1",
   "updateDate": "2026-12-11",
+  "requires": {
+    "kit": "1.6.9",
+    "unity": "6000.3",
+    "products": [
+      {
+        "name": "UMA 3",
+        "assembly": "UMA_Core",
+        "url": "https://github.com/umasteeringgroup/UMA"
+      }
+    ]
+  },
   "category": "Characters",
   "description": "UMA (Unity Multipurpose Avatar) characters for Open MMORPG: a UmaCharacterModel that generates the body with UMA's DynamicCharacterAvatar and plays the kit's animations on it, a catalog asset that says which UMA races players can be and what they can customize (hair, facial hair, colours, body and face shape), and a character-creation panel that appears beside the kit's create screen with no prefab edits.\nThe look rides in the kit's own public custom data (PublicInts / PublicFloats), so it is sent with the create request and synced to every observer with no wire change, and existing characters show their saved look on the select screen. Drop-in MySQL and SQLite database subclasses keep that data as one JSON row per character instead of the kit's one row per key (about 34 rows per UMA character), migrating existing rows at startup; no kit file is edited.\nKit equipment keeps working: armour items map to UMA wardrobe recipes in the catalog; weapons and other prop models mount on sockets created under UMA bones, and skill, buff and hit effects play on effect sockets made the same way. Headless servers never generate a mesh. First-person view can keep the body and hide only the head (own head renderer), and an optional component scales UMA's texture atlas by quality level.\nIncludes a Setup window that checks the project, builds a starting catalog from the UMA content in it, and turns one of the game's player entity prefabs into a UMA one (body swapped, animations and settings kept) registered in the game database. Install UMA Demo does all of that for the kit's demo in one step, mapping the demo's armour to UMA3's medieval wearables, and Fit Quaternius Outfits refits the demo's own Knight, Ranger, Bandit, Wizard and Peasant outfits to UMA3's male and female humans so every class keeps its look.\nNeeds Unity 6.3 or later (the kit runs on 6.0, but UMA 3.0.4 needs 6.3), OpenMMORPG v1.6.9 or later (tested on v1.7.2), and UMA 3 (free, MIT) in the project.",
   "author": {
