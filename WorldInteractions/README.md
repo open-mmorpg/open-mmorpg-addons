@@ -7,12 +7,20 @@
 
 <img src="https://github.com/open-mmorpg/open-mmorpg-addons/blob/master/WorldInteractions/dist/screenshot.png" alt="WorldInteractions" height="350">
 
+## Requirements
+
+Needs OpenMMORPG v1.6.9 or later. Version 1.0.0 was made for NightBlade and doesn't compile on Open MMORPG.
+
+## Known issues
+
+- The background image of the `UITargetInteractable` prefab is missing, so it shows a plain box; assign a sprite of yours.
+
 ## Usage
 
 - reference the **InteractionPlayerCharacterController** prefab in your GameInstance in Init scene.
 - add the **InteractionManager** prefab to your Init scene. The InteractionManager is a singleton so only one should be added.
 - add your handler scripts to the InteractionManager. The default prefab has the sample Use handler already added.
-- any object can be made a **World Interactable Target** by adding the World Interactable Target script. See the Well in Demo for example and place in Map001 to test.
+- any object can be made a **World Interactable Target** by adding the World Interactable Target script. See the Well in Demo for example and place it in a map to test.
 - on your **CanvasGameplay**, add the *UITargetInteractable* prefab and reference in UISceneGameplay.
 
 ## Limitations
@@ -20,5 +28,7 @@
 World Interaction Targets are not networked, by design. This means there is no combat, damage, or sync across clients. There may be times you need these capabilities, for example, a hotly contested resource node where once harvested, is no longer available to other players. You should use core Harvestable GameEntities for this use case.
 
 Handlers can and should use proper client-server logic, for example, sanitizing input and making Server RPC calls in BasePlayerCharacterEntity. See the Use handler for an example.
+
+The sample Use handler is not ready for a live game: the server gives the item without checking how close the player is or how often they ask, so a modified client could request it from anywhere, repeatedly. Add your own distance and cooldown checks on the server before using it.
 
 The controller and Target UI is still work in progress and will be improved in future releases. This package addon has only been tested with PlayerCharacterController, and needs to integrate with NearbyEntityDetector for other CharacterController support.
