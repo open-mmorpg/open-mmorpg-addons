@@ -79,7 +79,9 @@ Add `DefaultIAPReceiptValidator` to the network manager's game object and turn o
 
 Buying a cash shop item with cash and opening a gacha ask the database to take the price. The database checks that the account has enough and takes it in one step (`TakeCash`), so cash can't be spent twice by requests sent at the same time or by two characters of one account on different map servers. While one request of a character is running, its other cash shop, gacha and storage requests are refused.
 
-If your own code sells something for cash, use `TakeCashAsync` too and give the goods only if `IsTaken` is true. The kit's `ChangeCashAsync` takes the amount without checking it.
+While the database is asked, the character can still spend and gain gold, get items, warp or disconnect. The map server checks again when the answer arrives. If the gold would go above the limit (2,147,483,647), the bag is full or the character has left the map, the player is given nothing and gets the cash back. If the database can't be reached to return it, the server logs an error with the amount and the user id, so that you can return it by hand.
+
+If your own code sells something for cash, use `TakeCashAsync` too and give the goods only if `IsTaken` is true. Work with the gold and the items the character has after the answer, and use `CashShopPayment.IsInMap` and `CashShopPayment.ReturnCash` if you can't give the goods. The kit's `ChangeCashAsync` takes the amount without checking it.
 
 ## Database
 
@@ -129,6 +131,7 @@ A database of your own must implement `GrantCashPackage` and `TakeCash`, and a d
 - If you run the .NET hosts, add the database code to them (see [Servers without Unity](#servers-without-unity)) or build them again. Before, cash shop items and gachas worked without it.
 - If you have a database or database client of your own, implement `TakeCash` or `TakeCashAsync`.
 - To look for abuse, look for accounts with negative cash. It can also be hidden, if cash was added since.
+- Gold which a character spent or gained at the same moment as a purchase with cash used to be undone. Spent gold came back, so a modified client could use it to copy gold. Look for characters with very high gold too.
 
 ## Updating from 1.1.0
 

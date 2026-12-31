@@ -4,7 +4,7 @@
   "guid": "8f2085ff-2211-4e9f-b156-2ba036d9d53a",
   "packageUrl": "https://github.com/open-mmorpg/open-mmorpg-addons/raw/refs/heads/master/CashShop/dist/CashShop.unitypackage",
   "version": "1.3.0",
-  "updateDate": "2026-12-30",
+  "updateDate": "2026-12-31",
   "requires": {
     "kit": "1.6.9"
   },
