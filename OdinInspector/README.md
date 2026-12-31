@@ -8,8 +8,8 @@ Odin Inspector is a [paid addon](https://assetstore.unity.com/packages/tools/uti
 
 ## Requirements
 
-Version 1.1.0 needs OpenMMORPG v1.6.9 or later. Earlier versions of this add-on don't compile on v1.6.9.
+Needs OpenMMORPG v1.6.9 or later, and Odin Inspector.
 
-## Known issues
+## Notes
 
-- `OdinGameplayRule` is a copy of an older kit's `DefaultGameplayRule`. It compiles on v1.6.9 but lacks later kit rules: damage reduced by resistance, weight counted across all weapon sets, status effects applied to yourself when attacking or being hit, and the fall-damage death changes. Use the kit's `DefaultGameplayRule` unless you need this one.
+- `OdinGameplayRule` is a copy of the kit's `DefaultGameplayRule` with Odin's attributes. Version 1.2.0 brings it up to the rules of kit v1.8.3: weight counted across all weapon sets, status effects applied when attacking or being attacked, the fall-damage death changes, and interacting using the kit's line-of-sight rule. Later changes to the kit's rule don't reach this copy by themselves.

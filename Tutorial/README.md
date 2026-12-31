@@ -8,7 +8,7 @@ Adds Tutorial GameData that can be displayed when entering a trigger or a UIBase
 
 ## Requirements
 
-Version 1.1.0 needs OpenMMORPG v1.6.9 or later. Earlier versions of this add-on don't compile on v1.6.9.
+Needs OpenMMORPG v1.6.9 or later. Versions before 1.1.0 of this add-on don't compile on v1.6.9.
 
 ## Known issues
 
