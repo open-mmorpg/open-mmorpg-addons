@@ -4,6 +4,16 @@
   "packageUrl": "https://github.com/open-mmorpg/open-mmorpg-addons/raw/refs/heads/master/OdinInspector/dist/OdinInspector.unitypackage",
   "version": "1.1.0",
   "updateDate": "2026-12-05",
+  "requires": {
+    "kit": "1.6.9",
+    "products": [
+      {
+        "name": "Odin Inspector",
+        "assembly": "Sirenix.OdinInspector.Attributes",
+        "url": "https://assetstore.unity.com/packages/tools/utilities/odin-inspector-and-serializer-89041"
+      }
+    ]
+  },
   "category": "Tools",
   "description": "Odin Inspector provides more efficient and enjoyable gamedata editing.\n\nOdin Inspector is a paid addon.\nhttps://assetstore.unity.com/packages/tools/utilities/odin-inspector-and-serializer-89041\n\nNeeds OpenMMORPG v1.6.9 or later.",
   "author": {
