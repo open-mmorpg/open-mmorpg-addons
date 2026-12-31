@@ -2,8 +2,8 @@
   "name": "Hue UI",
   "guid": "f76b6900-2ad0-4276-ae6a-6ac1faae7ec7",
   "packageUrl": "https://github.com/open-mmorpg/open-mmorpg-addons/raw/refs/heads/master/HueUI/dist/HueUI.unitypackage",
-  "version": "1.1.0",
-  "updateDate": "2026-12-05",
+  "version": "1.1.1",
+  "updateDate": "2026-12-30",
   "requires": {
     "kit": "1.6.9"
   },

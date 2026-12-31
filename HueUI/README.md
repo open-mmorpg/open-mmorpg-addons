@@ -7,7 +7,7 @@
 
 ## Requirements
 
-Version 1.1.0 needs OpenMMORPG v1.6.9 or later.
+Needs OpenMMORPG v1.6.9 or later.
 
 ## Known issues
 
