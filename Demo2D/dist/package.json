@@ -1,0 +1,17 @@
+{
+  "name": "2D Demo",
+  "guid": "65f79079-7d23-4bc2-94b3-3e0e11595b4a",
+  "packageUrl": "https://github.com/open-mmorpg/open-mmorpg-addons/raw/refs/heads/master/Demo2D/dist/Demo2D.unitypackage",
+  "version": "1.0.0",
+  "updateDate": "2026-12-31",
+  "requires": {
+    "kit": "1.8.3"
+  },
+  "category": "Demos",
+  "description": "A small top-down 2D world to try the kit's 2D support in: one map, a knight, a villager with a quest, wolves to fight and loot to pick up. One menu click sets it up.\nPlay it with the Top Down Controller or the Aim At Cursor Controller add-on. It needs one of them, and the kit's Demo folder.\nThe sprites are rendered from the kit's own 3D models.\n\nNeeds OpenMMORPG v1.8.3 or later.",
+  "author": {
+    "name": "Open MMORPG",
+    "url": "https://github.com/open-mmorpg"
+  },
+  "screenshot": "screenshot.png"
+}
