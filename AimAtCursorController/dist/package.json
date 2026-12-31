@@ -1,0 +1,17 @@
+{
+  "name": "Aim At Cursor Controller",
+  "guid": "559df6c8-44f5-462a-bd8b-3f7e1b15f83d",
+  "packageUrl": "https://github.com/open-mmorpg/open-mmorpg-addons/raw/refs/heads/master/AimAtCursorController/dist/AimAtCursorController.unitypackage",
+  "version": "1.0.0",
+  "updateDate": "2026-12-30",
+  "requires": {
+    "kit": "1.8.3"
+  },
+  "category": "Gameplay",
+  "description": "Twin-stick style controls: move with WASD, and the character always faces the cursor, with a fixed camera above it. For 3D and 2D games.\nIncludes a Setup window that switches your game to the controller in one click, and back again.\nPorted from Suriyun's AimAtCursorController.\n\nNeeds OpenMMORPG v1.8.3 or later.",
+  "author": {
+    "name": "Ittipon Teerapruettikulchai",
+    "url": "https://github.com/insthync"
+  },
+  "screenshot": "screenshot.png"
+}
