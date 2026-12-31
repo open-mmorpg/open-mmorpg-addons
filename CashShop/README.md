@@ -4,11 +4,11 @@ Default MMORPG Kit implementation of Unity In-App Purchasing (IAP) allows you to
 
 The Product Catalog is implemented through CashShopItems, CashShopPackages and Gachas (random rewards).
 
-> **Security: update to 1.2.0.** Up to version 1.1.0, a server without a receipt validator of its own accepted **any** text as a receipt. A modified client could send a cash package's ID and be given its cash for free, as often as it liked. LAN hosts never checked receipts at all. Cash shop purchases with a huge amount or an unknown currency were free too, or even added cash. If you run one of those versions, see [Updating from 1.1.0](#updating-from-110).
+> **Security: update to 1.3.0.** Up to version 1.2.0, a modified client could spend the same cash several times, see [Updating from 1.2.0](#updating-from-120). Up to version 1.1.0, a server without a receipt validator of its own accepted **any** text as a receipt. A modified client could send a cash package's ID and be given its cash for free, as often as it liked. LAN hosts never checked receipts at all. Cash shop purchases with a huge amount or an unknown currency were free too, or even added cash. If you run one of those versions, see [Updating from 1.1.0](#updating-from-110).
 
 ## Requirements
 
-Version 1.2.0 needs OpenMMORPG v1.6.9 or later. It was tested on v1.8.3.
+Version 1.3.0 needs OpenMMORPG v1.6.9 or later. It was tested on v1.8.3.
 
 To sell cash packages you also need a receipt validator, see below. Without one, the server refuses every cash package purchase. Buying items with cash or gold and opening gachas work without it.
 
@@ -69,11 +69,17 @@ Run the service on the same machine or private network as your map servers. The 
 - It answers success without the product or transaction ID, and checks neither. It stores receipts but doesn't look for ones it has seen before.
 - Anyone who can reach it can read a user's stored receipts without a key, at `/iap-validation-history/{userId}`.
 
-Version 1.2.0 refuses its answers.
+Version 1.2.0 and later refuse its answers.
 
 ### Testing without a store
 
 Add `DefaultIAPReceiptValidator` to the network manager's game object and turn on **Accept Any Receipt For Testing**. The server then accepts any text as a receipt, once. It works only in the Unity Editor and in development builds. The code isn't in other builds, so they refuse every purchase even with the option on. Don't run a public server from a development build.
+
+## Spending cash
+
+Buying a cash shop item with cash and opening a gacha ask the database to take the price. The database checks that the account has enough and takes it in one step (`TakeCash`), so cash can't be spent twice by requests sent at the same time or by two characters of one account on different map servers. While one request of a character is running, its other cash shop, gacha and storage requests are refused.
+
+If your own code sells something for cash, use `TakeCashAsync` too and give the goods only if `IsTaken` is true. The kit's `ChangeCashAsync` takes the amount without checking it.
 
 ## Database
 
@@ -99,7 +105,7 @@ A LAN host has no database and keeps used receipts in `cash_package_receipts.txt
 
 ### Servers without Unity
 
-If you run the kit's [.NET hosts](https://github.com/open-mmorpg/OpenMMORPG/tree/master/Hosts~), add this add-on's database code to them. Otherwise they don't know the request and every purchase is refused. `$(KitDir)` is `Assets/OpenMMORPG/`.
+If you run the kit's [.NET hosts](https://github.com/open-mmorpg/OpenMMORPG/tree/master/Hosts~), add this add-on's database code to them. Otherwise they don't know its requests, and every cash package, purchase with cash and gacha is refused. `$(KitDir)` is `Assets/OpenMMORPG/`.
 
 In `MMO.NET/OpenMMORPG.MMO.NET.csproj`:
 
@@ -115,9 +121,18 @@ In `DatabaseManager/OpenMMORPG.DatabaseManager.csproj`, for the web API:
 <Compile Include="$(KitDir)..\MmoKitCE_addons\Economy\CashShop\Scripts\Database\WebApi\*.cs" />
 ```
 
-A database or database client of your own must implement `GrantCashPackage` or `GrantCashPackageAsync`. Until it does, purchases are refused.
+A database of your own must implement `GrantCashPackage` and `TakeCash`, and a database client of your own `GrantCashPackageAsync` and `TakeCashAsync`. Until it does, cash packages (the first) and purchases with cash and gachas (the second) are refused.
+
+## Updating from 1.2.0
+
+- Update the database server together with the map servers, or before them. A database server without this version refuses purchases with cash and gachas.
+- If you run the .NET hosts, add the database code to them (see [Servers without Unity](#servers-without-unity)) or build them again. Before, cash shop items and gachas worked without it.
+- If you have a database or database client of your own, implement `TakeCash` or `TakeCashAsync`.
+- To look for abuse, look for accounts with negative cash. It can also be hidden, if cash was added since.
 
 ## Updating from 1.1.0
+
+Do what [Updating from 1.2.0](#updating-from-120) says too.
 
 - Update the database server together with the map servers.
 - If you have your own `IIAPReceiptValidator`, return `ProductId` and `TransactionId` too. Until you do, every purchase is refused.
@@ -132,7 +147,7 @@ A database or database client of your own must implement `GrantCashPackage` or `
 
 - The UI prefabs use sprites from the old kit's UI skin, which Open MMORPG doesn't ship, so those images show blank until you assign your own.
 - The in-app purchase code (`ENABLE_PURCHASING` on iOS and Android) compiles with In-App Purchasing 4.12.2, but has not been tested with a real store.
-- PostgreSQL support for used receipts compiles but hasn't been run.
+- PostgreSQL support for used receipts and for taking cash compiles but hasn't been run.
 
 ### Prerequisites
 

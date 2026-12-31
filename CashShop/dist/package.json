@@ -3,13 +3,13 @@
   "name": "CashShop",
   "guid": "8f2085ff-2211-4e9f-b156-2ba036d9d53a",
   "packageUrl": "https://github.com/open-mmorpg/open-mmorpg-addons/raw/refs/heads/master/CashShop/dist/CashShop.unitypackage",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "updateDate": "2026-12-30",
   "requires": {
     "kit": "1.6.9"
   },
   "category": "Economy",
-  "description": "Default MMORPG Kit implementation of Unity In-App Purchasing (IAP) allows you to sell digital content within your game on Google Play Store and Apple App Store.\n\nNeeds OpenMMORPG v1.6.9 or later.\n\nSecurity update: before 1.2.0 a server without a receipt validator gave cash for any fake receipt. Cash package purchases are now refused until you add a validator, see the README.",
+  "description": "Default MMORPG Kit implementation of Unity In-App Purchasing (IAP) allows you to sell digital content within your game on Google Play Store and Apple App Store.\n\nNeeds OpenMMORPG v1.6.9 or later.\n\nSecurity update: before 1.2.0 a server without a receipt validator gave cash for any fake receipt. Cash package purchases are now refused until you add a validator, see the README. Before 1.3.0 a modified client could spend the same cash several times. Update the database server together with the map servers.",
   "author": {
     "name": "Ittipon Teerapruettikulchai",
     "url": "https://github.com/insthync"
